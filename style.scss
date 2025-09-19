@@ -1,0 +1,413 @@
+$blue: #3795e4;
+$dark: #23415D;
+$accent: #2084d8;
+$bg: #f8fbfd;
+$radius: 8px;
+$darkblue: #23415D;
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: linear-gradient(120deg, #f8fbfd 60%, #e5f0fa 100%);
+    margin: 0;
+    color: $dark;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(55, 149, 228, 0.04);
+    padding: 10px 0;
+    
+    &__container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+
+        img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        span {
+            font-weight: bold;
+            font-size: 18px;
+
+            small {
+                display: block;
+                font-weight: normal;
+                font-size: 12px;
+            }
+        }
+
+        .nav__btn {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 2px solid $darkblue;
+            color: $blue;
+            border-radius: $radius;
+            padding: 8px 24px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+
+            &:hover,
+            &--active {
+                background: $darkblue;
+                color: #fff;
+            }
+
+            img {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    }
+
+    &__nav {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        .nav__link {
+            color: $dark;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 8px 12px;
+
+            &:hover {
+                color: $blue;
+                background: rgba($blue, 0.07);
+                border-radius: $radius;
+            }
+        }
+
+        .nav__phone {
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            gap: 8px;
+            padding: 8px 12px;
+            color: $accent;
+
+        }
+
+        .nav__lang {
+
+            border: 1px solid #e3e3e3;
+            border-radius: $radius;
+            padding: 6px 14px;
+            font-size: 15px;
+            background: #fff;
+            color: $dark;
+            transition: border-color 0.2s;
+            cursor: pointer;
+
+            div {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+            }
+
+            &:hover,
+            &:focus {
+                border-color: $blue;
+            }
+        }
+
+        .nav__apply {
+            background: $dark;
+            color: #fff;
+            font-weight: 500;
+            // padding: 8px 24px
+            width: 158px;
+            height: 40px;
+            border: none;
+            border-radius: $radius;
+            cursor: pointer;
+            transition: background 0.2s;
+
+            &:hover {
+                background: $blue;
+            }
+        }
+    }
+}
+main{
+
+    &.active{
+        display: none;
+    }
+}
+.hero {
+    padding: 48px 0 0 0;
+    &__container {
+        display: flex;
+        align-items: center;
+        // justify-content: space-between;
+        // gap: 32px;
+    }
+
+    &__text {
+        max-width: 540px;
+    }
+
+    h1 {
+        position: relative;
+        font-size: 80px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 0;
+
+        .blue {
+            color: $blue;
+
+            .accent {
+                color: $accent;
+            }
+        }
+
+        .highlight {
+            background: $blue;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: $radius;
+            transition: background 0.2s;
+
+            &:hover {
+                background: $accent;
+            }
+        }
+    }
+
+    .left {
+        position: relative;
+        left: 350px;
+        margin-bottom: 63px;
+    }
+
+    &__input {
+        margin: 24px 0 20px 0;
+        width: 70%;
+        height: 48px;
+        background: #fff;
+        border-radius: 24px;
+        box-shadow: 0 2px 16px rgba($blue, 0.07);
+        border: 1.5px solid #e3e3e3;
+        transition: border-color 0.3s;
+
+        &:hover,
+        &:focus {
+            border-color: $blue;
+        }
+    }
+
+    &__desc {
+        margin-bottom: 24px;
+        color: #444;
+        font-size: 16px;
+    }
+
+    &__buttons {
+        display: flex;
+        gap: 16px;
+    }
+
+    .btn {
+        padding: 12px 32px;
+        border-radius: $radius;
+        font-size: 16px;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+
+        &--dark {
+            background: $dark;
+            color: #fff;
+
+            &:hover {
+                background: $blue;
+                color: #fff;
+            }
+        }
+
+        &--blue {
+            background: $blue;
+            color: #fff;
+
+            &:hover {
+                background: $accent;
+                color: #fff;
+            }
+        }
+    }
+
+    &__img {
+        position: relative;
+        top: 250px;
+        left: 200px;
+        display: flex;
+        align-items: flex-end;
+
+        img {
+            width: 420px;
+            height: auto;
+            animation: rocketMove 2.5s infinite alternate;
+        }
+    }
+}
+
+@keyframes rocketMove {
+    0% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    100% {
+        transform: translateY(-18px) rotate(3deg);
+    }
+}
+
+.info {
+    margin-top: 154px;
+
+    &__container {
+        display: flex;
+        gap: 48px;
+        align-items: center;
+        // justify-content: space-between;
+    }
+
+    &__left {
+        flex: 1.2;
+
+        p {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 0;
+
+            .blue {
+                color: $blue;
+                font-weight: bold;
+            }
+        }
+    }
+
+    &__right {
+        flex: 2;
+
+        p {
+            font-size: 18px;
+            font-weight: 400;
+            color: #444;
+            margin-top: 0;
+        }
+    }
+}
+
+h5 {
+    padding: 30px 0px;
+    font-size: 25px;
+    font-weight: 700;
+    color: rgb(10, 10, 109);
+    margin-bottom: 80px;
+}
+
+.box-card {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1px solid rgba(128, 128, 128, 0.466);
+}
+
+.card .card-img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    height: 100px;
+    padding: 20px;
+    background-color: #B5DBFF;
+    border: 2px dashed #b5dbff;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+.boxx.active {
+    display: none;
+}
+
+.courses.active {
+    display: none;
+}
+
+.slug-box {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.slug-box h3 {
+    font-size: 55px;
+    font-weight: 700;
+    color: rgb(1, 1, 78);
+    margin-bottom: 25px;
+}
+
+.slug-box p {
+    font-size: 20px;
+    font-weight: 400;
+    color: gray;
+    margin-bottom: 50px;
+}
+
+.slug-box button {
+    padding: 10px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid rgba(128, 128, 128, 0.329);
+    background-color: #23415d;
+    color: white;
+
+    &:hover {
+        background-color: white;
+        color: #23415d;
+    }
+}
+
+.close {
+    padding: 8px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    background-color: rgba(128, 128, 128, 0.425);
+    color: #23415d;
+    border: 1px solid transparent;
+    margin: 50px 0px;
+
+    &:hover {
+        background-color: rgba(128, 128, 128, 0.623);
+    }
+}
